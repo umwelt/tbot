@@ -1,0 +1,45 @@
+# tradebot configuration
+# API keys belong in environment variables, not here.
+# See config.example.yaml and docs/config.md.
+
+data:
+  # SEC requires a real identifying User-Agent. Put your email here.
+  edgar_user_agent: "tradebot student@example.com"
+  price_period: "2y"
+  price_interval: "1d"
+
+valuation:
+  dcf:
+    discount_rate: 0.09        # WACC assumption
+    terminal_growth: 0.025
+    growth_years: 5
+
+signals:
+  sma_fast: 20
+  sma_slow: 50
+  rsi_period: 14
+  rsi_oversold: 30
+  rsi_overbought: 70
+
+backtest:
+  fees_pct: 0.001              # 10 bps per side
+  slippage_pct: 0.0005
+  initial_cash: 100000
+
+risk:
+  max_position_pct: 0.10       # max 10% of equity per position
+  max_daily_loss_pct: 0.02     # kill switch threshold (reserved)
+  risk_per_trade_pct: 0.01     # 1% of equity at risk per trade
+
+broker:
+  # local = SQLite paper (default, no keys) | alpaca | ibkr (todo)
+  provider: local
+  local:
+    db_path: data/paper.db
+    initial_cash: 100000
+  # SAFETY GATE — live only if you flip BOTH of these (real brokers):
+  paper: true
+  i_understand_live_trading_risks: false
+  # alpaca env vars: ALPACA_API_KEY, ALPACA_SECRET_KEY
+
+reports_dir: reports

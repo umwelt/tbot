@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tradebot"
+version = "0.1.0"
+description = "Symbol research pipeline + trade simulation. Paper first, live behind an explicit gate."
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "requests>=2.31",
+    "yfinance>=0.2.40",
+    "typer>=0.12",
+    "rich>=13.0",
+    "PyYAML>=6.0",
+    "tabulate>=0.9",
+]
+
+[project.optional-dependencies]
+backtest = ["vectorbt>=0.28"]
+broker = ["alpaca-py>=0.30"]
+dashboard = ["streamlit>=1.35", "plotly>=5.20"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+tradebot = "tradebot.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["tradebot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "network: hits Yahoo Finance or SEC EDGAR (deselect with -m 'not network')",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]

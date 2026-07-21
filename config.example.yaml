@@ -1,0 +1,45 @@
+# Copy to config.yaml if you need a fresh file:
+#   cp config.example.yaml config.yaml
+#
+# API keys never go here — use environment variables (see .env.example).
+
+data:
+  # SEC EDGAR requires an identifying User-Agent (name + contact email).
+  # Change this to your real email before heavy use of research/EDGAR.
+  edgar_user_agent: "tradebot student@example.com"
+  price_period: "2y"
+  price_interval: "1d"
+
+valuation:
+  dcf:
+    discount_rate: 0.09        # assumed WACC / required return
+    terminal_growth: 0.025     # long-run growth after explicit years
+    growth_years: 5
+
+signals:
+  sma_fast: 20
+  sma_slow: 50
+  rsi_period: 14
+  rsi_oversold: 30
+  rsi_overbought: 70
+
+backtest:
+  fees_pct: 0.001              # 0.1% per side (commission-ish)
+  slippage_pct: 0.0005         # 0.05% fill friction
+  initial_cash: 100000
+
+risk:
+  max_position_pct: 0.10       # max 10% of equity in one name
+  max_daily_loss_pct: 0.02     # reserved for a future kill switch
+  risk_per_trade_pct: 0.01     # risk ~1% of equity between entry and stop
+
+broker:
+  # local = SQLite paper (default, no signup) | alpaca | ibkr (todo)
+  provider: local
+  local:
+    db_path: data/paper.db
+    initial_cash: 100000
+  paper: true
+  i_understand_live_trading_risks: false
+
+reports_dir: reports
